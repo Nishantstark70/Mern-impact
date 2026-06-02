@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make my trip landing page</title>
+    <link rel="icon" href="./favicon icon.png">
+</head>
+<script>
+    function setActive(el) {
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.querySelector('img').style.filter = 'grayscale(1)';
+            item.querySelector('span').style.color = '#4a4a4a';
+            item.querySelector('span').style.fontWeight = 'normal';
+        });
+        el.querySelector('img').style.filter = 'none';
+        el.querySelector('span').style.color = '#008cff';
+        el.querySelector('span').style.fontWeight = 'bolder';
+    }
+</script>
+
+<body style="margin: 0;padding: 0;">
+    <div style=" margin: 0; background-image: url(./bg_mmt.jpg); background-size: cover; min-height: 90vh;">
+        <!--NAVBAR-->
+        <div
+            style="display: flex; align-items: center; justify-content: space-evenly; box-shadow:0 2px 4px rgba(0,0,0,0.1); font-family: Arial, Helvetica, sans-serif; padding: 10px; margin-top: -8px;">
+            <div style="margin-left: 80px;">
+                <img src="./make my trip logo.avif" alt="" style="height: 40px;">
+            </div>
+            <div style="display: flex; justify-content: flex-start; align-items: center; padding: 10px">
+
+                <div style="flex:1; display: flex; justify-content:space-around; gap: 10px; margin-right: 80px;">
+
+                    <span style="display: flex; align-items: center; gap: 8px; color: white;">
+                        <img src="./Screenshot 2026-05-19 123907.png" width="30px" style="border-radius: 15px;">
+                        <div>
+                            <div style="font-weight: bold; font-size: 11px;">List Your Property</div>
+                            <div style="font-size: 11px;">Grow your business!</div>
+                        </div>
+                    </span>
+                    <hr />
+                    <span style="color: white; display: flex; align-items: center; gap: 8px; ">
+                        <img src="https://go-assets.ibcdn.com/u/MMT/images/1769594381486-myBizLogoWhiteBig.png"
+                            alt="not found" width="60px">
+                        <div>
+                            <div style="font-weight: bold;">Introducing myBiz</div>
+                            <div style="font-size: 11px;">Business Travel Solution</div>
+                        </div>
+                    </span>
+                    <hr />
+                    <span style="display: flex; align-items: center; gap: 8px; color: white;">
+                        <img src="./suitcase.png" width="30px" style="border-radius: 15px;">
+                        <div>
+                            <div style="font-size: 11px;"> My Trips</div>
+                            <div style="font-size: 9px;">Manage your bookings</div>
+                        </div>
+                    </span>
+                    <hr />
+                    <span style="display: flex; align-items: center; gap: 8px; color: white;">
+                        <img src="./wishlist.png" width="30px" style="border-radius: 15px;">
+                        <div>
+                            <div style="font-size: 11px;">Wishlist</div>
+                            <div style="font-size: 9px;">Save favourites</div>
+                        </div>
+                    </span>
+                    <hr />
+                    <button
+                        style="background-image: var(--color-btn-primary-bg, linear-gradient(93deg, #53b2fe, #065af3));  border: 0;  margin: 0 5px; border-radius: 4px; height: 42px; ;  color: white; padding: 4px 15px; font-weight: bold; width: 180px;">
+                        <span style="display: flex; align-items: center; gap: 2px; color: white;">
+                            <img src="./white logo.png" width="20px" style="border-radius: 18px;">
+                            <div>
+                                <div style="font-size: smaller;">Login or create account</div>
+                            </div>
+                            <div>
+                                <select
+                                    style="border: none; outline: none; background: transparent; color: white;"></select>
+                            </div>
+                        </span>
+                    </button>
+                    <button
+                        style=" background-color: rgba(255, 255, 255, 0.15);border: 0;  margin: 0 5px; border-radius: 4px; height: 42px; ;padding: 4px 15px; font-weight: bold; width: 160px;">
+                        <span
+                            style="display: flex; align-items: center; gap: 5px; color: white; justify-content: space-around;">
+                            <img src="./flag.png" width="20px">
+                            <div>
+                                <div style="font-size: small;">INR</div>
+                            </div>
+                            <div style="width:1px; height:20px; background:#ccc;"></div>
+                            <div>
+                                <div style="font-size: smaller;">English</div>
+                            </div>
+                            <div>
+                                <select
+                                    style="border: none; outline: none; background: transparent; color: white;"></select>
+                            </div>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!--TRAVEL ICONS BOX-->
+        <div
+            style="display: flex; background-color:#fff; justify-content: space-evenly; border-color: black; width: 70%; padding: 4px; border-radius: 8px; margin-left: 200px;">
+            <div style="display: flex; justify-content: space-evenly; align-items: center; padding: 10px">
+
+                <div style="flex:1; display: flex; justify-content:space-evenly; gap: 40px; ">
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center; ">
+                        <img src="./flight-removebg-preview.png" width="40px" style="filter: none;"><br>
+                        <span style="color: var(--color-primary, #008cff); font-weight: bolder;">Flights</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./hotels-removebg-preview.png" width="40px" style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;;">Hotels</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./villas___homestays-removebg-preview.png" width="40px"
+                            style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Villas & Homestays</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./holiday_packages-removebg-preview.png" width="40px"
+                            style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Holiday Packages</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./trains-removebg-preview.png" width="40px" style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Trains</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./buses-removebg-preview.png" width="40px" style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Buses</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./cabs-removebg-preview.png" width="40px" style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Cabs</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./tours___attractions-removebg-preview.png" width="40px"
+                            style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Tours & Attractions</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./visas-removebg-preview.png" width="40px" style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Visas</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./cruise-removebg-preview.png" width="40px" style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Cruise</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./forex_currency-removebg-preview.png" width="40px" style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Forex Currency</span>
+                    </div>
+
+                    <div class="nav-item" onclick="setActive(this)" style="text-align:center;">
+                        <img src="./travel_insurance-removebg-preview.png" width="40px"
+                            style="filter: grayscale(1)"><br>
+                        <span style="color:#4a4a4a;">Travel Insurance</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <div
+            style="display: flex; background-color:#fff; justify-content: space-around; width: 75%; padding: 80px; border-radius: 8px; margin: 80px; min-height: 45vh; margin-top: -90px; ">
+
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

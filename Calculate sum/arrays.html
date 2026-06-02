@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+
+<body>
+    <p id="demo"></p>
+    <script>
+        let neighbours = ['Nepal', 'Bangladesh', 'Pakistan'];
+        console.log(neighbours);
+        neighbours.push('Utopia');
+        console.log('After adding Utopia', neighbours);
+        neighbours.pop();
+        console.log('After removing Utopia', neighbours);
+        if (!neighbours.includes('Germany')) {
+            console.log('Probably not a central european country :D');
+        }
+        const NepalIndex = neighbours.indexOf('Nepal');
+        neighbours[NepalIndex] = 'Republic of Nepal';
+        console.log('After renaming Nepal:', neighbours);
+        document.getElementById("demo").innerHTML = neighbours.join('<br>');
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>student attendance system</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div style="margin:50px;" class="container">
+    <center>
+      <h1>Student Attendance System</h1>
+    </center>
+
+    <div style="display: flex; gap: 1.5rem; padding: 15px;">
+      <input type="text" id="studentName" placeholder="Enter student name">
+      <button class="add">Add Student</button>
+      <button class="save">Save Attendance</button>
+    </div>
+
+    <div style="overflow-y: scroll; height: 200px;">
+      <table id="attendanceTable" style="border:1px solid;width:90%;margin-left:50px;">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Student Name</th>
+            <th>Status</th>
+            <th>Attendance Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Pawan Kumar Yadav</td>
+            <td class="status" style="color:green;font-weight:bold;">PRESENT</td>
+            <td><button class="mark">MARK ABSENT</button></td>
+            <td><button class="delete">DELETE</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="padding-right: 15px;border:2px solid rgb(0, 0, 0);margin-top:20px;background-color: rgb(213, 213, 212);width:90%;margin-left:50px;">
+      <ul style="list-style: none; display: flex; gap: 1rem; justify-content:space-between;" class="nav-links;">
+        <li id="total">Total Students: 1</li>
+        <li id="present">Present: 1</li>
+        <li id="absent">Absent: 0</li>
+      </ul>
+    </div>
+  </div>
+
+ 
+  <script>
+    let studentId = 1;
+
+    function updateSummary() {
+      const rows = document.querySelectorAll("#attendanceTable tbody tr");
+      let total = rows.length;
+      let present = 0;
+      let absent = 0;
+
+      rows.forEach(row => {
+        let statusCell = row.querySelector(".status");
+        if (statusCell.textContent === "PRESENT") present++;
+        else absent++;
+      });
+
+      document.getElementById("total").textContent = "Total Students: " + total;
+      document.getElementById("present").textContent = "Present: " + present;
+      document.getElementById("absent").textContent = "Absent: " + absent;
+    }
+
+    function saveAttendance() {
+      const rows = document.querySelectorAll("#attendanceTable tbody tr");
+
+      let csvContent = "ID,Student Name,Status\n";
+
+      rows.forEach(row => {
+        const cells = row.querySelectorAll("td");
+        const id = cells[0].textContent;
+        const name = cells[1].textContent;
+        const status = row.querySelector(".status").textContent;
+        csvContent += `${id},${name},${status}\n`;
+      });
+
+      const blob = new Blob([csvContent], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "attendance.csv";
+      a.click();
+
+      URL.revokeObjectURL(url);
+
+      // Show saved feedback on button
+      const saveBtn = document.querySelector(".save");
+      saveBtn.textContent = "✓ Downloaded!";
+      saveBtn.style.backgroundColor = "rgb(34, 197, 94)";
+      setTimeout(() => {
+        saveBtn.textContent = "Save Attendance";
+        saveBtn.style.backgroundColor = "rgb(22, 150, 255)";
+      }, 1500);
+    }
+
+    function addStudent() {
+      const name = document.getElementById("studentName").value.trim();
+      if (name === "") return;
+
+      const tableBody = document.querySelector("#attendanceTable tbody");
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${studentId++}</td>
+        <td>${name}</td>
+        <td class="status" style="color:red;font-weight:bold;">ABSENT</td>
+        <td><button class="mark">MARK PRESENT</button></td>
+        <td><button class="delete">DELETE</button></td>
+      `;
+
+      tableBody.appendChild(row);
+      document.getElementById("studentName").value = "";
+
+      attachRowEvents(row);
+      updateSummary();
+    }
+
+    function attachRowEvents(row) {
+      const markBtn = row.querySelector(".mark");
+      const deleteBtn = row.querySelector(".delete");
+      const statusCell = row.querySelector(".status");
+
+      markBtn.addEventListener("click", () => {
+        if (statusCell.textContent === "ABSENT") {
+          statusCell.textContent = "PRESENT";
+          statusCell.style.color = "green";
+          markBtn.textContent = "MARK ABSENT";
+        } else {
+          statusCell.textContent = "ABSENT";
+          statusCell.style.color = "red";
+          markBtn.textContent = "MARK PRESENT";
+        }
+        updateSummary();
+      });
+
+      deleteBtn.addEventListener("click", () => {
+        row.remove();
+        updateSummary();
+      });
+    }
+
+    window.onload = () => {
+      document.querySelector(".add").addEventListener("click", addStudent);
+      document.querySelector(".save").addEventListener("click", saveAttendance);
+      document.querySelectorAll("#attendanceTable tbody tr").forEach(attachRowEvents);
+      studentId = 2;
+      updateSummary();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+body {
+
+        padding-left: 100px;
+        background: linear-gradient(90deg, rgb(231, 180, 144) , rgba(233, 122, 209, 0.447) );
+
+    }
+
+    #studentName {
+        margin-left: 10px;
+        width: 75%;
+        height: 30px;
+        border-radius: 5px;
+    }
+
+    .save,
+    .add {
+        height: 35px;
+        border-radius: 5px;
+        border-style: none;
+        padding: 5px;
+
+    }
+
+    .container {
+        background-color: #fff;
+        border-radius: 10px;
+        height: 450px;
+        width: 85%;
+        margin: 40px;
+    }
+
+    td {
+        border: 1px solid black;
+    }
+
+    .add {
+        background-color: rgb(107, 224, 107);
+        color: #fff;
+        font-weight: bold;
+
+    }
+
+    .save {
+        background-color: rgb(22, 150, 255);
+        color: #fff;
+        font-weight: bold;
+    }
+
+    td {
+        text-align: center;
+        padding: 10px;
+    }
+
+    .mark {
+        padding: 5px;
+        border-radius: 5px;
+        background-color: rgba(182, 169, 169, 0.874);
+        font-weight: bolder;
+    }
+
+    th {
+        background-color: rgb(75, 69, 69);
+        color: #fff;
+        padding: 10px;
+    }
+
+    .delete {
+        padding: 5px;
+        border-radius: 5px;
+        background-color: rgba(255, 0, 0, 0.719);
+        color: white;
+        font-weight: bolder;
+    }
